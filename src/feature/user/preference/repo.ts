@@ -12,9 +12,7 @@ export const userPreferenceRepo = {
     if (!isRemote) {
       const raw = localStorage.getItem("sunghwan_portal_user_preference");
 
-      if (raw) return JSON.parse(raw);
-
-      throw new Error("User preference not found (demo)");
+      return raw === null ? null : JSON.parse(raw);
     }
 
     return userId
